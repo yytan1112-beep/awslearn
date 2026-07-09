@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS CLF-C02 · Beginner Notes 笔记</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+SC:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #F6F3EC;
+    --card: #FFFFFF;
+    --ink: #1E2A38;
+    --sub: #5B6B7A;
+    --teal: #1E8A82;
+    --teal-deep: #0F5C57;
+    --amber: #E8A33D;
+    --line: #E3DCCB;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  .zh{ font-family:'Noto Sans SC','Inter',sans-serif; }
+
+  header{
+    padding:64px 8vw 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+    color:var(--teal-deep);
+    font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:clamp(32px,5vw,52px);
+    margin:10px 0 8px;
+  }
+  .subtitle{
+    color:var(--sub);
+    font-size:16px;
+    max-width:640px;
+  }
+  .subtitle .zh{ color:var(--teal-deep); font-weight:600; }
+
+  main{
+    padding:40px 8vw 100px;
+    max-width:980px;
+    margin:0 auto;
+  }
+
+  .topic{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:32px 36px;
+    margin-bottom:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .topic::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:6px; height:100%;
+    background:var(--teal);
+  }
+  .topic-num{
+    font-family:'Fraunces',serif;
+    font-size:13px;
+    color:var(--amber);
+    font-weight:700;
+    letter-spacing:.08em;
+  }
+  .topic h2{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    margin:6px 0 18px;
+    color:var(--teal-deep);
+  }
+  .topic h2 .zh{
+    font-size:16px;
+    color:var(--sub);
+    font-weight:400;
+    display:block;
+    margin-top:2px;
+  }
+
+  .block{ margin-bottom:16px; }
+  .block-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--amber);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .block p{ margin:0; }
+  .analogy{
+    background:#FBF6EA;
+    border:1px dashed var(--amber);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-top:10px;
+  }
+  .analogy .block-label{ color:var(--teal-deep); }
+
+  footer{
+    padding:40px 8vw 80px;
+    text-align:center;
+    color:var(--sub);
+    font-size:14px;
+  }
+  .next{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    color:var(--teal-deep);
+    margin-bottom:6px;
+  }
+
+  @media (max-width:600px){
+    header{padding:48px 6vw 32px;}
+    main{padding:32px 6vw 80px;}
+    .topic{padding:24px 22px;}
+  }
+
+  .module-divider{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin:56px 0 28px;
+  }
+  .module-divider .line{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .module-divider .label{
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    letter-spacing:.06em;
+    color:var(--amber);
+    text-transform:uppercase;
+    font-weight:700;
+    white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">AWS Certified Cloud Practitioner · CLF-C02 (2026)</div>
+  <h1>Cloud Concepts</h1>
+  <p class="subtitle">Modules 1–3 of your course, explained one by one. <span class="zh">先打好地基,后面才不会乱。</span></p>
+</header>
+
+<main>
+
+  <div class="topic">
+    <div class="topic-num">01</div>
+    <h2>What is Cloud Computing?<span class="zh">什么是云计算?</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Cloud computing means using computer power — storage, processing, databases — over the internet, from someone else's data center, instead of buying and running your own physical servers.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>就好像你要用电(electricity)一样 — 你不会自己起一个发电厂 (power plant) 在家里对不对? 你直接插插头,用多少电,交多少钱就够了。Cloud computing 也是这样:AWS 帮你 "发电" (提供 servers, storage),你 "插插头" 用,用多少 pay 多少。</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">02</div>
+    <h2>Evolution of Cloud Hosting<span class="zh">云端主机的演变</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Before cloud, companies had to buy physical servers, put them in a room, cool them, maintain them — very expensive and slow to scale. Hosting evolved: physical servers → renting a server → virtual servers (many "pretend" servers on one physical machine) → today's full cloud, where you just request resources on demand.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Dulu (in the past), kalau nak buat kenduri (function/event) besar, you kena beli your own rumah besar (buy a big house) just to host it once a year — buang duit (waste of money), most of the time kosong (empty). Sekarang (now), you just rent a hall bila perlu (only when needed). Cloud hosting is the "rent a hall" version of running computers.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">03</div>
+    <h2>What is AWS?<span class="zh">什么是 AWS?</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>AWS (Amazon Web Services) is Amazon's cloud computing platform. It rents out computing power, storage, databases, networking, and hundreds of other services over the internet, charged based on usage.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>AWS 就好像一个超级大的 "共享商场" (shared mall) — 里面有卖 storage 的档口 (stall), 有卖 computing power 的档口, 有卖 database 的档口。你不用自己起商场, 直接去 "买" 你要的东西, 用多少付多少钱。Amazon (卖书那个 Amazon) 自己就是靠这个商场的 "地主" (landlord) 赚钱的。</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">04</div>
+    <h2>AWS Technology Overview<span class="zh">AWS 技术总览</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>AWS offers 200+ services across categories: compute (running programs), storage (keeping files/data), databases, networking, security, machine learning, and more. As a beginner, you don't need to memorize all of them — the CLF-C02 exam focuses on a manageable core set (EC2, S3, RDS, IAM, VPC, CloudFront, and a few others).</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam pergi Mydin/Tesco (supermarket) — banyak gila section (many sections): grocery, electronics, clothes... tapi you tak perlu tau semua brand, you cuma kena tau section mana yang you selalu beli. Exam pun sama — focus on the "sections" (services) yang selalu keluar.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">05</div>
+    <h2>Evolution of Computing<span class="zh">计算科技的演变</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>This traces how computing power has changed over decades: from giant mainframes used by one organization at a time, to personal computers, to networked servers, to today's cloud — where computing power is shared, elastic, and available instantly over the internet.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>就好像交通工具 (transport) 的进化: 以前大家搭火车 (train) 固定时间固定路线 (fixed schedule) → 后来有自己的车 (own car), 方便但贵又要自己维修 (maintain) → 现在有 Grab, 要用才叫,用完就算。Cloud computing 就是 "computing 界的 Grab"。</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">06</div>
+    <h2>Types of Cloud Computing<span class="zh">云计算的类型</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Three main service models, based on how much AWS manages for you vs how much you manage yourself:</p>
+      <p style="margin-top:10px;"><strong>IaaS</strong> (Infrastructure as a Service) — you get raw building blocks: virtual servers, storage, networking. You manage the operating system and everything above it. Example: EC2.</p>
+      <p style="margin-top:6px;"><strong>PaaS</strong> (Platform as a Service) — AWS manages the underlying infrastructure and OS; you just deploy your code. Example: Elastic Beanstalk.</p>
+      <p style="margin-top:6px;"><strong>SaaS</strong> (Software as a Service) — fully ready-to-use software, you just log in and use it. Example: Gmail, or AWS's own QuickSight.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>煮饭的比喻 (cooking analogy):</p>
+      <p><strong>IaaS</strong> = 买菜自己煮 (buy raw ingredients, cook everything yourself) — paling flexible 但paling banyak kerja (most work).</p>
+      <p><strong>PaaS</strong> = meal kit (半成品, ingredients pre-cut, you just cook) — sikit kerja lagi (less work).</p>
+      <p><strong>SaaS</strong> = order food delivery (terus makan, siap-siap) — zero kerja, terus guna saja.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">07</div>
+    <h2>Cloud Computing Deployment Models<span class="zh">云计算的部署模式</span></h2>
+
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p><strong>Public Cloud</strong> — resources are owned by a provider (like AWS) and shared across many customers over the internet. Cheapest, most common.</p>
+      <p style="margin-top:6px;"><strong>Private Cloud</strong> — infrastructure used exclusively by one organization, often on their own premises. More control, more cost.</p>
+      <p style="margin-top:6px;"><strong>Hybrid Cloud</strong> — a mix: some resources on-premises/private, some in the public cloud, connected together. Common for companies with legacy systems or strict data rules.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam tempat tinggal (housing):</p>
+      <p><strong>Public cloud</strong> = tinggal di apartment/condo (shared building, banyak orang guna facility yang sama, murah).</p>
+      <p><strong>Private cloud</strong> = own bungalow (rumah sendiri, semua facility sendiri punya, tapi mahal nak maintain).</p>
+      <p><strong>Hybrid</strong> = ada rumah sendiri (private data), tapi kalau ada function besar, sewa hall luar (public cloud) — guna dua-dua ikut keperluan.</p>
+    </div>
+  </div>
+
+  <div class="module-divider"><div class="line"></div><div class="label">Module 2 · Getting Started 开始使用</div><div class="line"></div></div>
+
+  <div class="topic">
+    <div class="topic-num">08</div>
+    <h2>Create an AWS Account<span class="zh">创建 AWS 账户</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Signing up for AWS creates a "root user" — the master account with full access to everything. You need an email, a credit/debit card (for billing, even on free tier), and phone verification.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Root user 就好像你手机的 "owner" account — 权力最大, 什么都能改。Normally you tak guna root user untuk daily work (nanti kena bahaya kalau kena hack), sama macam you tak bagi orang lain guna your "admin" phone login.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">09</div>
+    <h2>AWS Budget<span class="zh">AWS 预算</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>AWS Budgets lets you set a spending limit and get notified (email/alert) when your actual or forecasted usage gets close to or exceeds it — so you don't get a shocking bill.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam set limit dekat e-wallet (Touch 'n Go / GrabPay) — bila near limit, dia notify you "woi, duit nak habis dah". AWS Budget sama, supaya you tak "termakan" cost tanpa sedar.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">10</div>
+    <h2>AWS Free Tier<span class="zh">AWS 免费套餐</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>AWS gives new accounts a set of services free for 12 months (limited amounts), plus some services that are always free up to a certain usage. Great for students learning without spending real money.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>就好像手机 app 的 "free trial" — 但 AWS 的 free tier 比较大方, 有些东西是 "永久免费" (always free) 只要你不超过某个用量, 好像 telco 的 free data quota 一样。</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">11</div>
+    <h2>Billing Alarm<span class="zh">账单警报</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>A billing alarm (via CloudWatch) automatically alerts you when your estimated AWS charges cross a threshold you set — a more technical, automated cousin of AWS Budgets.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam set alarm clock — bukan untuk bangun pagi, tapi untuk "bangunkan" you bila bill start naik tinggi. Penting sangat untuk beginner supaya tak accidentally kena caj mahal.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">12</div>
+    <h2>Turning on MFA<span class="zh">开启多重认证 (MFA)</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Multi-Factor Authentication adds a second layer of proof (like a code from your phone) on top of your password, so even if someone steals your password, they still can't log in.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>就好像你的 online banking — 单单密码 (password) 不够, 还需要 OTP (one-time password) 从手机。MFA 就是 AWS 版本的 OTP, wajib (compulsory) untuk root user.</p>
+    </div>
+  </div>
+
+  <div class="module-divider"><div class="line"></div><div class="label">Module 3 · Digital Transformation 数码转型</div><div class="line"></div></div>
+
+  <div class="topic">
+    <div class="topic-num">13</div>
+    <h2>Innovation Waves<span class="zh">创新浪潮</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Technology adoption tends to move in waves — each wave (e.g. internet, mobile, cloud, AI) starts slow, then accelerates rapidly as businesses adopt it, then becomes the new normal. Cloud computing is considered one of these major waves, and AI is the current one.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam trend makanan viral — awal-awal cuma sikit orang cuba, lepas tu tetiba semua orang nak (contoh: bubble tea dulu, sekarang AI). Bisnes yang lambat "naik" wave ni selalunya tertinggal (left behind).</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">14</div>
+    <h2>Digital Transformation Checklist<span class="zh">数码转型清单</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>A framework of things a company should evaluate when moving to digital/cloud operations — things like leadership buy-in, culture, skills/training, and choosing the right technology.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam checklist sebelum renovate rumah — bukan sekadar beli barang baru, kena check budget, kena check contractor, kena check family setuju ke tak. Digital transformation pun sama, teknologi je tak cukup, orang & proses pun kena ready.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-num">15</div>
+    <h2>Evolution of Computing Power<span class="zh">计算能力的演变</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>Computing power has grown exponentially over decades (related to Moore's Law) while cost per unit of compute has dropped — this is a major reason cloud computing became affordable and practical at massive scale.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Handphone sekarang lagi power dari komputer NASA guna untuk hantar orang ke bulan dulu — tapi harga jauh lebih murah. Itu yang buat cloud jadi murah dan power sekarang, compared to dulu.</p>
+    </div>
+  </div>
+
+  <div class="module-divider"><div class="line"></div><div class="label">Module 4 · The Benefits of the Cloud 云端的好处</div><div class="line"></div></div>
+
+  <div class="topic">
+    <div class="topic-num">16</div>
+    <h2>The Seven Advantages of the Cloud<span class="zh">云端的七大优势</span></h2>
+    <div class="block">
+      <div class="block-label">Simple explanation</div>
+      <p>The classic AWS "7 advantages" (exam favourite — worth memorizing):</p>
+      <p style="margin-top:8px;">1. Trade capital expense for variable expense (pay as you go, not big upfront buy)<br>
+      2. Benefit from massive economies of scale (AWS buys in bulk, passes savings to you)<br>
+      3. Stop guessing capacity (scale up/down as needed)<br>
+      4. Increase speed and agility (launch resources in minutes)<br>
+      5. Stop spending money running/maintaining data centers (focus on your actual business)<br>
+      6. Go global in minutes (deploy to multiple regions worldwide easily)<br>
+      7. Increase reliability, availability, and security at scale.</p>
+    </div>
+    <div class="analogy">
+      <div class="block-label">Analogy</div>
+      <p>Macam beli vs sewa kereta Grab: 你不必买车 (capex → opex), 不必自己maintain enjin, nak besar kereta bila family ramai just book bigger car (scale up/down), nak pergi mana-mana negara pun senang book (go global), dan Grab yang jaga safety/insurance untuk you (reliability & security handled for you).</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p class="next">Next up: 🌍 AWS Global Infrastructure (Regions, AZs, edge locations)</p>
+  <p>Say "continue" and I'll keep going, same style.</p>
+</footer>
+
+</body>
+</html>
